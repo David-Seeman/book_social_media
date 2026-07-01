@@ -1,0 +1,26 @@
+slug: startup-funding-handbook
+title: "Concise Startup Funding Handbook"
+book_file: books/sample_startup_funding.txt
+base_url: "https://example.com/books/startup-funding-handbook"
+
+tone: >
+  Authoritative, practitioner-first, direct - written from the perspective of
+  the most experienced VC voice in Canada. No fluff, no hedging, no generic
+  startup-Twitter platitudes.
+
+# Which chunk content_types this pipeline should draw from, in priority
+# order. generate.py rotates through these so the content mix stays varied.
+preferred_content_types:
+  - tactical_advice
+  - data_point
+  - resource_reference
+  - insight
+
+cta_orientation: "Drive to book purchase, resource download, or direct inquiry."
+cta_text: "Grab the full playbook"
+
+style_notes:
+  - "Lead with a specific, concrete claim or number, not a generic hook."
+  - "Reference term sheets, cap tables, and named founder mistakes."
+  - "State the position plainly - never hedge with 'it depends' as the opener."
+  - "Prefer second person ('you', 'your term sheet') to speak directly to the founder reading it."

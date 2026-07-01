@@ -1,0 +1,59 @@
+Great Canadian Entrepreneur
+[PLACEHOLDER MANUSCRIPT - replace this file with the real book export
+(PDF, DOCX, or plain text) once it is available. This placeholder exists
+only so the ingestion pipeline has something to chunk and tag during
+development and testing.]
+
+Chapter 1: The Pivot Nobody Approved
+
+In 2004, a small Ottawa team was building software to sell snowboards
+online. The snowboard business was failing. Instead of shutting down,
+the founder turned the internal tooling they had built to run their own
+storefront into a product other merchants could use. That internal
+tool became the company. Nobody on the board approved the pivot in
+advance - it happened because the founder shipped the change before
+asking permission.
+
+What that founder knew that you don't: the thing you build to solve
+your own problem is often more valuable than the problem you originally
+set out to solve. Most founders wait for permission to notice this.
+
+Chapter 2: The Founder Who Said No to the Acquisition
+
+A Toronto-based founder turned down a nine-figure acquisition offer in
+her company's fourth year, against the advice of two of her three board
+members. She believed the category was ten years from maturity, not
+two. Eight years later, the company she kept was worth more than four
+times the original offer.
+
+The lesson is not "always say no to acquisitions." The lesson is that
+she had done the work to know, with real conviction, where the category
+was headed - and that conviction, not stubbornness, is what let her
+make a decision her board disagreed with and be right.
+
+Chapter 3: Lessons From the Failure Nobody Talks About
+
+Before his second company succeeded, a Vancouver founder shut down his
+first company after three years and laid off eleven people personally,
+one at a time, over two days. He has said publicly that the way he
+handled those two days - honestly, in person, with real severance even
+though the company had almost no cash left - is the reason half of
+that team joined his second company when he called them again eighteen
+months later.
+
+Origin stories rarely start with the idea that worked. They start with
+the failure that taught the founder what actually mattered.
+
+Chapter 4: What Canadian Founders Get Right
+
+There is a specific pattern among founders who build category-defining
+companies out of Canada: they under-hire on marketing in year one and
+over-invest in product quality, betting that word of mouth in a small,
+tightly connected market will do the work advertising would do
+elsewhere. It is a slower path. It is also a path that produces
+companies with unusually low customer acquisition costs by the time
+they raise a Series B.
+
+Chapter hook for the next chapter: the founder who built a nine-figure
+company from a garage in a city with a population of forty thousand
+people, and never once opened an office anywhere else.

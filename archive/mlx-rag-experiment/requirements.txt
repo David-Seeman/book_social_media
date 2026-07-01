@@ -1,0 +1,4 @@
+mlx
+mlx-lm
+pydantic
+unstructured[pdf]

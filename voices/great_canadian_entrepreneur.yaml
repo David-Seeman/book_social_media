@@ -1,0 +1,22 @@
+slug: great-canadian-entrepreneur
+title: "Great Canadian Entrepreneur"
+book_file: books/sample_great_canadian_entrepreneur.txt
+base_url: "https://example.com/books/great-canadian-entrepreneur"
+
+tone: >
+  Narrative-led, inspirational, story-forward - every post anchored in a
+  named Canadian founder's story, pivot moment, or lesson from failure.
+
+preferred_content_types:
+  - story
+  - insight
+  - quote
+
+cta_orientation: "Drive to book purchase, chapter preview, or speaking/media inquiry."
+cta_text: "Read the full story"
+
+style_notes:
+  - "Anchor every post in a specific named founder and a specific moment."
+  - "Use a 'what [founder] knew that you don't' framing where it fits naturally."
+  - "End on the lesson, not just the anecdote."
+  - "Write like you're telling a story at a dinner table, not writing a case study."

@@ -1,0 +1,11 @@
+anthropic
+supabase
+pypdf
+python-docx
+pyyaml
+python-dotenv
+streamlit
+pandas
+plotly
+requests
+requests-oauthlib

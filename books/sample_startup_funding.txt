@@ -1,0 +1,73 @@
+Concise Startup Funding Handbook
+[PLACEHOLDER MANUSCRIPT - replace this file with the real book export
+(PDF, DOCX, or plain text) once it is available. This placeholder exists
+only so the ingestion pipeline has something to chunk and tag during
+development and testing.]
+
+Chapter 1: The Term Sheet Is Not a Formality
+
+Most founders read their first term sheet the way they read a lease
+agreement: skim it, sign it, move on. That is the single most expensive
+mistake in early-stage fundraising. A term sheet sets the control
+structure of your company for the rest of its life, not just the terms
+of this round.
+
+Liquidation preference is the clause that decides who gets paid first
+when the company is sold, and it is negotiated far less often than it
+should be. A standard 1x non-participating preference is founder-friendly.
+Anything above 1x, or a participating preference stacked on top of it,
+quietly moves value away from common shareholders in every downside
+scenario.
+
+Founders routinely give up a board seat in exchange for a marginally
+better valuation. That trade is almost never worth it. Board composition
+determines who can fire you, not just who advises you.
+
+Chapter 2: What the Numbers Actually Mean
+
+The average seed round in Canada in the last two years closed at a
+valuation between 8 and 14 times trailing revenue for SaaS companies,
+and considerably lower - often 4 to 6 times - for anything with hardware
+or physical logistics involved. If a term sheet lands well outside that
+band, ask why before you ask how fast you can close.
+
+A cap table with more than six named investors before Series A is a
+signal, not a badge of honor. Every additional investor adds a voice
+in future negotiations and a line you have to manage at every
+subsequent round.
+
+Chapter 3: How to Actually Run a Fundraise
+
+Build your investor list in three tiers before you send a single email:
+tier one is funds that have led a round in your exact category in the
+last eighteen months, tier two is funds that have invested adjacent to
+your category, tier three is everyone else. Run tier one and two in
+parallel, not sequentially - sequential fundraising is how six-month
+raises happen.
+
+Never negotiate a term sheet over email. Get on a call. The moment
+negotiation moves to email, you lose the ability to read hesitation,
+and hesitation is the single most useful signal in the entire process.
+
+When a VC tells you "we love the team but need to see more traction,"
+that is a no. Do not spend another six weeks trying to convert a soft
+no into a yes - redirect that energy to the next fund on your tier-one
+list.
+
+Chapter 4: Common Mistakes That Kill Rounds
+
+The founder who negotiates valuation hardest and control terms softest
+almost always regrets it eighteen months later. Optimize for control
+first, price second - a slightly lower valuation with clean terms beats
+a higher valuation with a participating preference and a full ratchet
+attached.
+
+Sending a data room link before a fund has said yes to a term sheet
+discussion is a common tactical error. It signals eagerness and invites
+scrutiny before you have leverage. Share the deck, hold the data room
+until there is real interest.
+
+A surprising number of seed-stage founders never ask their lead investor
+for a direct introduction to two later-stage funds as part of the
+closing conversation. That single ask, made at the right moment, is
+often worth more than the round itself.
