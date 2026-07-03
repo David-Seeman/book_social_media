@@ -135,9 +135,12 @@ def ingest_book(voice_path: Path, force: bool = False) -> int:
     db = get_db()
     book = db.get_or_create_book(voice["slug"], voice["title"], voice.get("base_url", ""))
 
-    if not force and db.count_chunks(book["id"]) > 0:
-        print(f"'{book['title']}' already has chunks - skipping (use --force to re-ingest)")
-        return 0
+    existing = db.count_chunks(book["id"])
+    if existing > 0:
+        if not force:
+            print(f"'{book['title']}' already has chunks - skipping (use --force to re-ingest)")
+            return 0
+        db.delete_chunks(book["id"])
 
     tag_fn = guess_content_type_llm if config.ANTHROPIC_API_KEY else guess_content_type_heuristic
 

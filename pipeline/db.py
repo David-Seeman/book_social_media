@@ -163,6 +163,10 @@ class SqliteDB:
         ).fetchall()
         return [dict(r) for r in rows]
 
+    def delete_chunks(self, book_id):
+        self.conn.execute("delete from chunks where book_id=?", (book_id,))
+        self.conn.commit()
+
     def insert_post(self, post):
         row = {"status": "draft", "cta_link": "", "source_chunk_ids": "", **post}
         cur = self.conn.execute(
@@ -335,6 +339,9 @@ class SupabaseDB:
             return []
         res = self.client.table("chunks").select("*").in_("id", ids).execute()
         return res.data
+
+    def delete_chunks(self, book_id):
+        self.client.table("chunks").delete().eq("book_id", book_id).execute()
 
     def insert_post(self, post):
         row = {"status": "draft", "cta_link": "", "source_chunk_ids": "", **post}
