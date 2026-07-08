@@ -44,11 +44,20 @@ def load_all_voices() -> dict:
     }
 
 
-def build_utm_link(base_url: str, platform: str, book_slug: str) -> str:
+def build_utm_link(base_url: str, platform: str, book_slug: str, content_id=None) -> str:
+    """content_id (e.g. the source chunk id) makes the link unique per post.
+    Without it, every post for the same (book, platform) would share one
+    identical URL - besides losing post-level click attribution, X's
+    spam-link detection has been observed rejecting a second post that
+    repeats a URL byte-for-byte.
+    """
     if not base_url:
         return ""
     sep = "&" if "?" in base_url else "?"
-    return f"{base_url}{sep}utm_source={platform}&utm_medium=social&utm_campaign={book_slug}"
+    link = f"{base_url}{sep}utm_source={platform}&utm_medium=social&utm_campaign={book_slug}"
+    if content_id is not None:
+        link += f"&utm_content=post-{content_id}"
+    return link
 
 
 def _template_generate(voice: dict, platform: str, chunk: dict) -> str:
@@ -125,7 +134,7 @@ def generate_post(db, book: dict, voice: dict, platform: str):
         return None
 
     body = generate_body(voice, platform, chunk)
-    link = build_utm_link(voice.get("base_url", ""), platform, voice["slug"])
+    link = build_utm_link(voice.get("base_url", ""), platform, voice["slug"], content_id=chunk["id"])
 
     post_id = db.insert_post(
         {
