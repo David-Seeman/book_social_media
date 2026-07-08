@@ -1,7 +1,11 @@
 slug: startup-funding-handbook
 title: "Concise Startup Funding Handbook"
 book_file: books/sample_startup_funding.txt
-base_url: "https://example.com/books/startup-funding-handbook"
+# PLACEHOLDER until the real landing page exists - points at this repo so
+# it's a genuine, crawlable URL (X's spam-link check blocks links to
+# reputation-less/unresolvable domains like example.com). Swap for the
+# real purchase/landing page URL as soon as one exists.
+base_url: "https://github.com/David-Seeman/book_social_media"
 
 tone: >
   Authoritative, practitioner-first, direct - written from the perspective of
