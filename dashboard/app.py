@@ -77,7 +77,13 @@ if book_filter != "All":
 if platform_filter != "All":
     filtered = filtered[filtered["platform"] == platform_filter]
 
-published = filtered[filtered["status"] == "published"]
+# Excludes stub-mode test posts (platform_post_id starting with "stub-") -
+# those were never actually sent to a real platform, typically leftover
+# from testing before PUBLISH_MODE was flipped to "live".
+published = filtered[
+    (filtered["status"] == "published")
+    & (~filtered["platform_post_id"].fillna("").str.startswith("stub-"))
+]
 
 st.header("Pending approval")
 pending = filtered[filtered["status"] == "draft"].sort_values("generated_at")
