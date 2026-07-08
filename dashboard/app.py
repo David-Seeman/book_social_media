@@ -16,7 +16,10 @@ import plotly.express as px
 import streamlit as st
 
 import config
+from pipeline.approve import approve_and_publish, reject
 from pipeline.db import get_db
+
+PLATFORM_LABELS = {"linkedin": "LinkedIn", "x": "X", "instagram": "Instagram"}
 
 st.set_page_config(page_title="Agentic Social Media Content Engine", layout="wide")
 
@@ -64,7 +67,9 @@ df = pd.DataFrame(rows)
 
 st.sidebar.header("Filters")
 book_filter = st.sidebar.selectbox("Book", ["All"] + sorted(df["book"].unique().tolist()))
-platform_filter = st.sidebar.selectbox("Platform", ["All"] + sorted(df["platform"].unique().tolist()))
+platform_options = ["All"] + sorted(df["platform"].unique().tolist())
+default_platform_index = platform_options.index("x") if "x" in platform_options else 0
+platform_filter = st.sidebar.selectbox("Platform", platform_options, index=default_platform_index)
 
 filtered = df.copy()
 if book_filter != "All":
@@ -73,6 +78,29 @@ if platform_filter != "All":
     filtered = filtered[filtered["platform"] == platform_filter]
 
 published = filtered[filtered["status"] == "published"]
+
+st.header("Pending approval")
+pending = filtered[filtered["status"] == "draft"].sort_values("generated_at")
+if len(pending) == 0:
+    st.caption("Nothing waiting on approval.")
+for _, row in pending.iterrows():
+    label = f"#{row['id']} · {PLATFORM_LABELS.get(row['platform'], row['platform'])} · {row['book']} · generated {row['generated_at'][:16]}"
+    with st.container(border=True):
+        st.markdown(f"**{label}**")
+        st.write(row["body"])
+        if row["cta_link"]:
+            st.caption(f"CTA: {row['cta_link']}")
+        col1, col2, _ = st.columns([1, 1, 4])
+        if col1.button("Approve & publish", key=f"approve-{row['id']}", type="primary"):
+            try:
+                platform_post_id = approve_and_publish(int(row["id"]))
+                st.success(f"Published - id {platform_post_id}")
+                st.rerun()
+            except Exception as e:
+                st.error(f"Failed to publish: {e}")
+        if col2.button("Reject", key=f"reject-{row['id']}"):
+            reject(int(row["id"]))
+            st.rerun()
 
 st.header("Engagement summary")
 c1, c2, c3, c4 = st.columns(4)

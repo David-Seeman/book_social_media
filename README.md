@@ -1,11 +1,11 @@
 # Agentic Social Media Content Engine (MVP)
 
 Implements the Week-3 milestone from the SOW: an agent that ingests a book,
-generates platform-native draft posts in a distinct per-book voice, queues
-them (stub-"publishes" so the full pipeline is demonstrable), and reports
-engagement on a dashboard. Real LinkedIn/X/Instagram publishing and live
-analytics are scaffolded but intentionally inert until credentials exist -
-see "Going from demo to live" below.
+generates platform-native draft posts in a distinct per-book voice, and
+queues them for a human to approve before anything goes out. Real
+LinkedIn/X/Instagram publishing and live analytics are scaffolded (X is
+live; LinkedIn/Instagram still inert until credentials/an image pipeline
+exist) - see "Going from demo to live" below.
 
 ## How it fits together
 
@@ -18,19 +18,26 @@ books/*.txt/.pdf/.docx --ingest.py--> chunks (tagged: insight/story/data_point/.
                                             |
                                       posts (status=draft)
                                             |
-                     publishers/ (stub by default) -> status=published
+              dashboard/app.py "Pending approval" -> Approve/Reject
+                                            |
+       Approve -> pipeline/approve.py -> publishers/ -> status=published
                                             |
                          metrics.py (mock growth curve by default)
                                             |
-                              dashboard/app.py (Streamlit)
+                              dashboard/app.py "Engagement summary"
 ```
 
-`pipeline/run_cycle.py` is the "compute instance that runs periodically" -
-it's what `.github/workflows/content-cycle.yml` runs on a daily cron. It
-checks, per (book, platform), whether a post was generated in the last
+`pipeline/run_cycle.py` only ever generates drafts - it never publishes.
+Publishing happens exclusively through a human clicking Approve in the
+dashboard (or running `python -m pipeline.approve <post_id>` directly),
+which calls `pipeline/approve.py`. This is the "compute instance that runs
+periodically" from the original ask - it's what
+`.github/workflows/content-cycle.yml` runs on a daily cron. It checks, per
+(book, platform), whether a post was generated in the last
 ~2.33 days (7 days / 3 posts-per-week from the SOW's cadence) and generates
-+ publishes one if so. The daily schedule combined with that check is what
-keeps output at 3x/week/platform without a separate calendar generator.
+one if so - never publishes. The daily schedule combined with that check is
+what keeps output at 3x/week/platform without a separate calendar
+generator.
 
 ## Quickstart (local, zero API keys needed)
 
@@ -38,16 +45,17 @@ keeps output at 3x/week/platform without a separate calendar generator.
 python3 -m venv venv
 venv/bin/pip install -r requirements.txt
 venv/bin/python -m pipeline.ingest        # chunks the two sample books into local.db
-venv/bin/python -m pipeline.run_cycle     # generates + stub-publishes + mock-metrics
-venv/bin/streamlit run dashboard/app.py   # opens http://localhost:8501
+venv/bin/python -m pipeline.run_cycle     # generates drafts only
+venv/bin/streamlit run dashboard/app.py   # opens http://localhost:8501 - Approve/Reject drafts there
 ```
 
-With no `.env` at all, this runs entirely on a local `local.db` SQLite file,
-uses a deterministic template generator (no LLM call) for post copy, and
-"publishes" via a stub that fabricates a plausible post id and mock
-engagement metrics with a realistic growth curve. This is what makes the
-whole pipeline demoable today, before any of the accounts in the SOW's
-"Client Responsibilities" section (§7) are provisioned.
+With no `.env` at all, this runs entirely on a local `local.db` SQLite file
+and uses a deterministic template generator (no LLM call) for post copy.
+Approving a draft in the dashboard "publishes" it via a stub that fabricates
+a plausible post id, and metrics refresh on the next `run_cycle` with a
+mock engagement growth curve. This is what makes the whole pipeline
+demoable today, before any of the accounts in the SOW's "Client
+Responsibilities" section (§7) are provisioned.
 
 ## Adding the real books
 

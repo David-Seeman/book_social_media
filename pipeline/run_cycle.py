@@ -1,16 +1,17 @@
 """Orchestrator invoked by the scheduled GitHub Actions job (and runnable
 manually). For every (book, platform) pair that hasn't had a post generated
-in the last ~2.33 days (7 days / 3 posts-per-week), generates a draft,
-"publishes" it (stub or live depending on PUBLISH_MODE), refreshes
-engagement metrics for every published post, and logs a summary row to
-cycle_runs so the dashboard can show whether the system is actually running.
+in the last ~2.33 days (7 days / 3 posts-per-week), generates a draft and
+leaves it there - it does NOT publish anything. Publishing only happens
+through a human clicking Approve in the dashboard (pipeline/approve.py).
+This run also refreshes engagement metrics for already-published posts and
+logs a summary row to cycle_runs so the dashboard can show whether the
+system is actually running.
 
 Run directly:
     python pipeline/run_cycle.py
-    python pipeline/run_cycle.py --force   # ignore cadence, generate+publish now
+    python pipeline/run_cycle.py --force   # ignore cadence, generate drafts now
                                             # for every enabled (book, platform)
-                                            # pair - will hit real platforms if
-                                            # PUBLISH_MODE=live, use deliberately
+                                            # pair - drafts only, never publishes
 """
 
 import argparse
@@ -21,7 +22,6 @@ import config
 from pipeline.db import get_db
 from pipeline.generate import generate_post, load_all_voices
 from pipeline.metrics import get_collector
-from pipeline.publishers import get_publisher
 
 
 def is_due(db, book: dict, platform: str) -> bool:
@@ -37,7 +37,6 @@ def run_cycle(force: bool = False):
     errors = []
     books_processed = 0
     posts_generated = 0
-    posts_published = 0
 
     for slug, voice in voices.items():
         book = db.get_or_create_book(slug, voice["title"], voice.get("base_url", ""))
@@ -53,17 +52,6 @@ def run_cycle(force: bool = False):
                     errors.append(f"{slug}/{platform}: no chunks available, run ingest.py first")
                     continue
                 posts_generated += 1
-                post = db.get_post(post_id)
-
-                publisher = get_publisher(platform)
-                platform_post_id = publisher.publish(post)
-                db.update_post(
-                    post_id,
-                    status="published",
-                    published_at=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(),
-                    platform_post_id=platform_post_id,
-                )
-                posts_published += 1
             except Exception as e:
                 errors.append(f"{slug}/{platform}: {e}")
                 traceback.print_exc()
@@ -81,22 +69,22 @@ def run_cycle(force: bool = False):
         {
             "books_processed": books_processed,
             "posts_generated": posts_generated,
-            "posts_published": posts_published,
+            "posts_published": 0,
             "errors": "; ".join(errors),
         }
     )
     print(
-        f"Cycle complete: {books_processed} books, {posts_generated} generated, "
-        f"{posts_published} published, {len(errors)} errors"
+        f"Cycle complete: {books_processed} books, {posts_generated} drafts generated "
+        f"(pending approval), {len(errors)} errors"
     )
     for e in errors:
         print(f"  ! {e}")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run one content cycle")
+    parser = argparse.ArgumentParser(description="Run one content cycle (drafts only)")
     parser.add_argument(
-        "--force", action="store_true", help="Ignore cadence and generate+publish now"
+        "--force", action="store_true", help="Ignore cadence and generate drafts now"
     )
     args = parser.parse_args()
     run_cycle(force=args.force)
