@@ -5,7 +5,12 @@ on:
     # Runs daily; run_cycle.py's own cadence check (~every 2.33 days per
     # book/platform) is what actually limits output to 3x/week/platform.
     - cron: "0 14 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ignore cadence and generate a draft now for every enabled (book, platform) pair"
+        type: boolean
+        default: false
 
 jobs:
   run-cycle:
@@ -42,4 +47,4 @@ jobs:
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_BUSINESS_ACCOUNT_ID: ${{ secrets.INSTAGRAM_BUSINESS_ACCOUNT_ID }}
-        run: python -m pipeline.run_cycle
+        run: python -m pipeline.run_cycle ${{ inputs.force && '--force' || '' }}
