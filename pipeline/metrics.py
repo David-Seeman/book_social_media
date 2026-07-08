@@ -10,6 +10,7 @@ import math
 import random
 
 import config
+from pipeline.db import parse_naive_utc
 
 
 class MockMetricsCollector:
@@ -23,7 +24,7 @@ class MockMetricsCollector:
         published_at = post.get("published_at")
         hours = 0.0
         if published_at:
-            published_dt = datetime.datetime.fromisoformat(published_at)
+            published_dt = parse_naive_utc(published_at)
             now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
             hours = max((now - published_dt).total_seconds() / 3600, 0)
 
@@ -59,11 +60,50 @@ class LinkedInMetricsCollector:
 
 
 class XMetricsCollector:
-    """Scaffolded against X API v2 tweet public_metrics. Not implemented -
-    not exercised without real credentials."""
+    """Reads real engagement via X API v2's tweet lookup endpoint, using the
+    same OAuth 1.0a user-context credentials as XPublisher. Not exercised
+    against a real tweet in this build (no live-published tweet existed to
+    test against) - if it 404s/403s on a given post, check that the post's
+    platform_post_id is a real tweet id (posts published while
+    PUBLISH_MODE=stub have a fake "stub-x-..." id and will always fail here).
+    """
 
     def collect(self, post: dict) -> dict:
-        raise NotImplementedError("Wire up X's public_metrics endpoint once PUBLISH_MODE=live")
+        from requests_oauthlib import OAuth1Session
+
+        tweet_id = post.get("platform_post_id")
+        if not tweet_id:
+            raise RuntimeError("post has no platform_post_id - was it actually published to X?")
+
+        creds = config.PLATFORM_CREDS["x"]
+        session = OAuth1Session(
+            creds["api_key"],
+            client_secret=creds["api_secret"],
+            resource_owner_key=creds["access_token"],
+            resource_owner_secret=creds["access_secret"],
+        )
+        resp = session.get(
+            f"https://api.twitter.com/2/tweets/{tweet_id}",
+            params={"tweet.fields": "public_metrics"},
+            timeout=15,
+        )
+        resp.raise_for_status()
+        m = resp.json()["data"]["public_metrics"]
+
+        impressions = m.get("impression_count", 0)
+        likes = m.get("like_count", 0)
+        comments = m.get("reply_count", 0)
+        shares = m.get("retweet_count", 0) + m.get("quote_count", 0)
+        engagement_rate = round((likes + comments + shares) / max(impressions, 1) * 100, 2)
+        return {
+            "impressions": impressions,
+            "reach": impressions,  # X's API doesn't expose a separate reach figure
+            "engagement_rate": engagement_rate,
+            "clicks": 0,  # not exposed here - use the UTM-tagged link + your analytics platform for clicks
+            "likes": likes,
+            "comments": comments,
+            "shares": shares,
+        }
 
 
 class InstagramMetricsCollector:

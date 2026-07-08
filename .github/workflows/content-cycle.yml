@@ -33,6 +33,7 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'stub' }}
+          ENABLED_PLATFORMS: ${{ vars.ENABLED_PLATFORMS }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_ORG_URN: ${{ secrets.LINKEDIN_ORG_URN }}
           X_API_KEY: ${{ secrets.X_API_KEY }}

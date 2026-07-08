@@ -82,6 +82,16 @@ def _now_iso():
     return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat()
 
 
+def parse_naive_utc(dt_str):
+    """Sqlite returns naive timestamp strings; Supabase/Postgres returns
+    tz-aware ones (offset or trailing Z). Normalize both to naive UTC so
+    callers can always subtract/compare directly."""
+    dt = datetime.datetime.fromisoformat(dt_str.replace("Z", "+00:00"))
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+    return dt
+
+
 class SqliteDB:
     def __init__(self, path):
         # check_same_thread=False: get_db() caches one connection for the
@@ -201,7 +211,7 @@ class SqliteDB:
         ).fetchone()
         if not row:
             return None
-        return datetime.datetime.fromisoformat(row["generated_at"])
+        return parse_naive_utc(row["generated_at"])
 
     def list_posts(self, limit=100):
         rows = self.conn.execute(
@@ -365,7 +375,7 @@ class SupabaseDB:
         )
         if not res.data:
             return None
-        return datetime.datetime.fromisoformat(res.data[0]["generated_at"].replace("Z", "+00:00"))
+        return parse_naive_utc(res.data[0]["generated_at"])
 
     def list_posts(self, limit=100):
         res = (

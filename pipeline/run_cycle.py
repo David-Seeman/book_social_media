@@ -7,8 +7,13 @@ cycle_runs so the dashboard can show whether the system is actually running.
 
 Run directly:
     python pipeline/run_cycle.py
+    python pipeline/run_cycle.py --force   # ignore cadence, generate+publish now
+                                            # for every enabled (book, platform)
+                                            # pair - will hit real platforms if
+                                            # PUBLISH_MODE=live, use deliberately
 """
 
+import argparse
 import datetime
 import traceback
 
@@ -26,7 +31,7 @@ def is_due(db, book: dict, platform: str) -> bool:
     return (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - last) >= datetime.timedelta(days=config.DAYS_BETWEEN_POSTS)
 
 
-def run_cycle():
+def run_cycle(force: bool = False):
     db = get_db()
     voices = load_all_voices()
     errors = []
@@ -38,9 +43,9 @@ def run_cycle():
         book = db.get_or_create_book(slug, voice["title"], voice.get("base_url", ""))
         books_processed += 1
 
-        for platform in config.PLATFORMS:
+        for platform in config.ENABLED_PLATFORMS:
             try:
-                if not is_due(db, book, platform):
+                if not force and not is_due(db, book, platform):
                     continue
 
                 post_id = generate_post(db, book, voice, platform)
@@ -89,4 +94,9 @@ def run_cycle():
 
 
 if __name__ == "__main__":
-    run_cycle()
+    parser = argparse.ArgumentParser(description="Run one content cycle")
+    parser.add_argument(
+        "--force", action="store_true", help="Ignore cadence and generate+publish now"
+    )
+    args = parser.parse_args()
+    run_cycle(force=args.force)
