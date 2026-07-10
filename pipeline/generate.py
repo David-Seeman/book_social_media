@@ -45,11 +45,9 @@ def load_all_voices() -> dict:
 
 
 def build_utm_link(base_url: str, platform: str, book_slug: str, content_id=None) -> str:
-    """content_id (e.g. the source chunk id) makes the link unique per post.
-    Without it, every post for the same (book, platform) would share one
-    identical URL - besides losing post-level click attribution, X's
-    spam-link detection has been observed rejecting a second post that
-    repeats a URL byte-for-byte.
+    """content_id (e.g. the source chunk id) makes the link unique per post,
+    so clicks can be attributed to an individual post rather than only to a
+    (book, platform) pair.
     """
     if not base_url:
         return ""
@@ -101,6 +99,10 @@ def _llm_generate(voice: dict, platform: str, chunk: dict) -> str:
         f"CTA orientation: {voice['cta_orientation']}\n"
         "Ground every claim in the source passage the user gives you - do not invent "
         "facts, numbers, or names that are not present in it.\n"
+        "Use every person's name EXACTLY as spelled in the source passage, character "
+        "for character. Never substitute a different name, even one that sounds "
+        "similar or that you associate with the same topic - the people in these "
+        "passages are fictional and must not be conflated with real public figures.\n"
         "Output only the post text, nothing else."
     )
     user_prompt = f"Source passage:\n\n{chunk['text']}\n\nWrite one {platform} post from this passage."
